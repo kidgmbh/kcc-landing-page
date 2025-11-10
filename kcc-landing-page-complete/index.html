@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KCC - In 50 Tagen zu Deinem automatisierten Online Business</title>
+    <meta name="description" content="Von 0 auf 6-stellig in 12 Monaten mit organischem Content. Kein Geld für Ads. Keine Kaltakquise. Nur ein System das funktioniert.">
+    
+    <!-- Preload critical assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00acff;
+            --primary-dark: #0088cc;
+            --bg-black: #000000;
+            --text-white: #ffffff;
+            --text-gray: #999999;
+            --cta-orange: #ff9933;
+            --cta-orange-dark: #ff6600;
+            --success: #00ff00;
+            --danger: #ff3333;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--cta-orange));
+            z-index: 10000;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            background: linear-gradient(135deg, var(--cta-orange), var(--cta-orange-dark));
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 40px rgba(255, 153, 51, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            text-align: center;
+            min-width: 90%;
+            max-width: 400px;
+        }
+
+        .floating-cta.visible {
+            bottom: 20px;
+        }
+
+        .floating-cta:hover {
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 15px 50px rgba(255, 153, 51, 0.8);
+        }
+
+        /* Header */
+        .header {
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 172, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 15px 20px;
+            box-shadow: 0 5px 30px rgba(0, 172, 255, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        .header-cta {
+            background: linear-gradient(135deg, var(--cta-orange), var(--cta-orange-dark));
+            color: var(--bg-black);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 900;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 153, 51, 0.3);
+        }
+
+        .header-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 153, 51, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 172, 255, 0.08) 0%, transparent 50%);
+            animation: pulse-bg 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Attention Grabber */
+        .attention-grabber {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 51, 51, 0.15);
+            border: 2px solid var(--danger);
+            color: var(--danger);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            animation: pulse-alert 2s infinite;
+        }
+
+        @keyframes pulse-alert {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 51, 51, 0); }
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--danger);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Pre-Video Hook */
+        .pre-video-hook {
+            background: linear-gradient(135deg, rgba(0, 172, 255, 0.1), rgba(0, 172, 255, 0.05));
+            border: 2px solid rgba(0, 172, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pre-video-hook::before {
+            content: '🎯';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.05;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+        }
+
+        .pre-video-hook h2 {
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hook-bullets {
+            display: grid;
+            gap: 15px;
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .hook-bullet {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(0, 172, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .hook-bullet:hover {
+            background: rgba(0, 172, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .bullet-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .bullet-text {
+            flex: 1;
+        }
+
+        .bullet-text strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .bullet-text p {
+            color: var(--text-gray);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 7vw, 82px);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--text-white) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .hero-subheadline {
+            font-size: clamp(20px, 3.5vw, 32px);
+            color: #cccccc;
+            margin-bottom: 30px;
+            font-weight: 600;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.4;
+        }
+
+        .hero-subheadline .highlight {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        /* Video Container */
+        .video-section {
+            margin: 60px 0;
+        }
+
+        .video-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0, 172, 255, 0.3);
+            border: 3px solid rgba(0, 172, 255, 0.4);
+            background: #0a0a0a;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+            font-size: 18px;
+            gap: 20px;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-play 2s infinite;
+        }
+
+        @keyframes pulse-play {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 172, 255, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(0, 172, 255, 0); }
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Video Stats */
+        .video-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--cta-orange), var(--cta-orange-dark));
+            color: var(--bg-black);
+            padding: 22px 55px;
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 40px rgba(255, 153, 51, 0.5);
+            letter-spacing: 1px;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(255, 153, 51, 0.7);
+        }
+
+        .cta-subtext {
+            display: block;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-gray);
+            font-weight: 400;
+        }
+
+        /* Social Proof Bar */
+        .social-proof-bar {
+            background: rgba(0, 172, 255, 0.05);
+            border-top: 1px solid rgba(0, 172, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 172, 255, 0.2);
+            padding: 30px 20px;
+            margin: 80px 0;
+        }
+
+        .social-proof-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .proof-item {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .proof-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .proof-label {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: clamp(18px, 3vw, 24px);
+            color: var(--text-gray);
+            text-align: center;
+            margin-bottom: 70px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Testimonial Cards */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(0, 172, 255, 0.05), rgba(0, 172, 255, 0.02));
+            border: 1px solid rgba(0, 172, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            font-size: 200px;
+            color: rgba(0, 172, 255, 0.05);
+            top: -50px;
+            right: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(0, 172, 255, 0.2);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--bg-black);
+            flex-shrink: 0;
+            border: 3px solid var(--bg-black);
+            box-shadow: 0 5px 20px rgba(0, 172, 255, 0.3);
+        }
+
+        .testimonial-info h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .testimonial-info p {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .testimonial-text {
+            color: #cccccc;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-result {
+            background: rgba(0, 172, 255, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-amount {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .result-label {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Disqualifier Section */
+        .disqualifier-section {
+            background: linear-gradient(135deg, #0f0000 0%, #1a0000 100%);
+            border: 2px solid var(--danger);
+            border-radius: 25px;
+            padding: 60px 40px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .disqualifier-section::before {
+            content: '⚠️';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .disqualifier-section h2 {
+            color: var(--danger);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .disqualifier-intro {
+            text-align: center;
+            color: #cccccc;
+            margin-bottom: 50px;
+            font-size: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .disqualifier-grid {
+            display: grid;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .disqualifier-item {
+            background: rgba(255, 51, 51, 0.08);
+            border-left: 5px solid var(--danger);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .disqualifier-item:hover {
+            background: rgba(255, 51, 51, 0.12);
+            transform: translateX(5px);
+        }
+
+        .disqualifier-item h3 {
+            color: var(--danger);
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .disqualifier-item p {
+            color: #cccccc;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .still-here {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 20px 60px rgba(0, 172, 255, 0.4);
+        }
+
+        .still-here h3 {
+            color: var(--bg-black);
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .still-here p {
+            color: var(--bg-black);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            padding: 60px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary) 0%, rgba(0, 172, 255, 0.2) 100%);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 80px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(0, 172, 255, 0.08), rgba(0, 172, 255, 0.03));
+            border: 2px solid rgba(0, 172, 255, 0.2);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(0, 172, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--bg-black);
+            border: 5px solid var(--bg-black);
+            box-shadow: 0 0 0 5px rgba(0, 172, 255, 0.2);
+            z-index: 2;
+            font-size: 18px;
+        }
+
+        .timeline-week {
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-title {
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .timeline-description {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .timeline-result {
+            background: linear-gradient(135deg, rgba(0, 172, 255, 0.1), rgba(0, 172, 255, 0.05));
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .timeline-result h3 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .timeline-result p {
+            font-size: 20px;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        .timeline-result strong {
+            color: var(--text-white);
+            font-weight: 900;
+        }
+
+        /* Value Stack / Price Anchoring */
+        .value-stack {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            border-radius: 25px;
+            padding: 60px 40px;
+            margin: 80px 0;
+            border: 2px solid rgba(0, 172, 255, 0.2);
+        }
+
+        .value-items {
+            display: grid;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .value-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            background: rgba(0, 172, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 172, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover {
+            background: rgba(0, 172, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .value-item-info {
+            flex: 1;
+        }
+
+        .value-item-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .value-item-desc {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .value-item-price {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-left: 20px;
+        }
+
+        .value-total {
+            border-top: 3px solid var(--primary);
+            padding-top: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .value-total-label {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .value-total-amount {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--text-gray);
+            text-decoration: line-through;
+            margin-bottom: 20px;
+        }
+
+        .value-actual-price {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .value-savings {
+            display: inline-block;
+            background: var(--success);
+            color: var(--bg-black);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        /* Guarantee */
+        .guarantee-section {
+            background: linear-gradient(135deg, #001a00 0%, #003300 100%);
+            border: 3px solid var(--success);
+            border-radius: 25px;
+            padding: 60px 40px;
+            margin: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guarantee-section::before {
+            content: '✓';
+            position: absolute;
+            font-size: 400px;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 900;
+        }
+
+        .guarantee-badge {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--success), #00cc00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow: 0 15px 40px rgba(0, 255, 0, 0.4);
+            position: relative;
+            z-index: 1;
+            animation: rotate-badge 10s linear infinite;
+        }
+
+        @keyframes rotate-badge {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .guarantee-section h2 {
+            color: var(--success);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .guarantee-section p {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .guarantee-section strong {
+            color: var(--success);
+            font-weight: 900;
+        }
+
+        .guarantee-proof {
+            background: rgba(0, 255, 0, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .guarantee-proof p {
+            font-size: 16px;
+            color: #cccccc;
+            font-style: italic;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 900px;
+            margin: 80px auto;
+        }
+
+        .faq-item {
+            background: rgba(0, 172, 255, 0.03);
+            border: 1px solid rgba(0, 172, 255, 0.1);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-icon {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 30px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 30px 25px;
+        }
+
+        .faq-answer p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Scarcity */
+        .scarcity-section {
+            background: linear-gradient(135deg, var(--danger), #cc0000);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 51, 51, 0.4);
+        }
+
+        .scarcity-section::before {
+            content: '⚠️';
+            position: absolute;
+            font-size: 250px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .scarcity-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .scarcity-section h3 {
+            color: var(--bg-black);
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .scarcity-section p {
+            color: var(--bg-black);
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .spots-remaining {
+            display: inline-block;
+            background: var(--bg-black);
+            color: var(--text-white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: 900;
+            margin-top: 30px;
+        }
+
+        .spots-remaining .number {
+            color: var(--danger);
+            font-size: 32px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 25px;
+            padding: 80px 40px;
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 172, 255, 0.4);
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse-bg 8s ease-in-out infinite;
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            color: var(--bg-black);
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .final-cta p {
+            color: var(--bg-black);
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .final-cta .cta-button {
+            background: var(--bg-black);
+            color: var(--text-white);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            margin-top: 30px;
+        }
+
+        .final-cta .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Exit Intent Popup */
+        .exit-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .exit-popup.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .exit-popup-content {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            border: 3px solid var(--primary);
+            border-radius: 25px;
+            padding: 60px 40px;
+            max-width: 600px;
+            margin: 20px;
+            position: relative;
+            animation: slideUp 0.5s ease;
+            text-align: center;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .exit-popup-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 32px;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: all 0.3s ease;
+        }
+
+        .exit-popup-close:hover {
+            color: var(--text-white);
+            transform: rotate(90deg);
+        }
+
+        .exit-popup h3 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .exit-popup p {
+            font-size: 18px;
+            color: #cccccc;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .exit-popup .cta-button {
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 172, 255, 0.1);
+            color: var(--text-gray);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--text-white);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                height: 40px;
+            }
+
+            .logo img {
+                height: 100%;
+            }
+
+            .hero {
+                padding: 100px 15px 40px;
+            }
+
+            .section {
+                padding: 60px 15px;
+            }
+
+            .pre-video-hook {
+                padding: 30px 20px;
+            }
+
+            .video-stats {
+                gap: 25px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .timeline-line {
+                left: 25px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                padding-left: 70px;
+            }
+
+            .timeline-marker {
+                left: 25px;
+                transform: translateX(0);
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-proof-content {
+                flex-direction: column;
+            }
+
+            .value-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .value-item-price {
+                margin-left: 0;
+            }
+
+            .cta-button {
+                padding: 20px 40px;
+                font-size: 16px;
+                width: 100%;
+            }
+
+            .disqualifier-section,
+            .guarantee-section,
+            .value-stack,
+            .scarcity-section,
+            .final-cta {
+                padding: 40px 20px;
+            }
+
+            .exit-popup-content {
+                padding: 40px 25px;
+                margin: 15px;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Floating CTA -->
+    <div class="floating-cta" id="floatingCta" onclick="window.location.href='https://creator-code.typeform.com/to/j39FdUZZ'">
+        JETZT STRATEGIESESSION SICHERN →
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="KCC Logo">
+            </div>
+            <a href="https://creator-code.typeform.com/to/j39FdUZZ" class="header-cta">Strategiesession buchen</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in-up">
+            <div class="attention-grabber">
+                <span class="pulse-dot"></span>
+                NUR NOCH WENIGE PLÄTZE VERFÜGBAR
+            </div>
+            
+            <h1>IN 50 TAGEN ZU DEINEM AUTOMATISIERTEN ONLINE BUSINESS</h1>
+            
+            <p class="hero-subheadline">
+                Von <span class="highlight">0 auf 6-stellig</span> in 12 Monaten. Ohne bezahlte Werbung. Ohne Kaltakquise. 
+                Nur mit einem <span class="highlight">System, das funktioniert.</span>
+            </p>
+
+            <!-- Pre-Video Hook -->
+            <div class="pre-video-hook">
+                <h2>In diesem Video erfährst du:</h2>
+                <div class="hook-bullets">
+                    <div class="hook-bullet">
+                        <span class="bullet-icon">🎯</span>
+                        <div class="bullet-text">
+                            <strong>Das genaue System</strong>
+                            <p>das mir ermöglicht hat, in Rekordzeit ein sechsstelliges Business aufzubauen – komplett organisch</p>
+                        </div>
+                    </div>
+                    <div class="hook-bullet">
+                        <span class="bullet-icon">💰</span>
+                        <div class="bullet-text">
+                            <strong>Warum 50 Millionen Views im Monat</strong>
+                            <p>am Ende weniger wert sind als ein automatisiertes Online-Business (und wie du beides kombinierst)</p>
+                        </div>
+                    </div>
+                    <div class="hook-bullet">
+                        <span class="bullet-icon">🚀</span>
+                        <div class="bullet-text">
+                            <strong>Die 5 Gründe, warum das nicht für dich ist</strong>
+                            <p>(spoiler: wenn du nach diesen 5 Punkten noch hier bist, ist KCC exakt für dich gemacht)</p>
+                        </div>
+                    </div>
+                    <div class="hook-bullet">
+                        <span class="bullet-icon">✅</span>
+                        <div class="bullet-text">
+                            <strong>Wie du in 50 Tagen ein fertiges System hast</strong>
+                            <p>das 24/7 Kunden gewinnt – während du Content produzierst, den du liebst</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <!-- VSL Video - Vimeo -->
+                        <iframe src="https://player.vimeo.com/video/1111025146?h=5e5a603459&title=0&byline=0&portrait=0" 
+                                frameborder="0" 
+                                allow="autoplay; fullscreen; picture-in-picture" 
+                                allowfullscreen
+                                style="position:absolute;top:0;left:0;width:100%;height:100%;">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="video-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50M+</span>
+                        <span class="stat-label">Views pro Monat</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">12 Monate</span>
+                        <span class="stat-label">0 → 6-stellig</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">0€</span>
+                        <span class="stat-label">Paid Ads</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="cta-button" id="mainCTA" onclick="handleCTAClick(); return false;">
+                JETZT FÜR KOSTENLOSE STRATEGIESESSION BEWERBEN
+            </a>
+            <span class="cta-subtext">⚡ Limitierte Plätze – First Come, First Served</span>
+        </div>
+    </section>
+
+    <!-- Social Proof Bar -->
+    <div class="social-proof-bar">
+        <div class="social-proof-content">
+            <div class="proof-item">
+                <span class="proof-number">30K+</span>
+                <span class="proof-label">Organische Follower<br>auf Instagram</span>
+            </div>
+            <div class="proof-item">
+                <span class="proof-number">100%</span>
+                <span class="proof-label">Erfolgsquote<br>(Noch nie Garantie eingelöst)</span>
+            </div>
+            <div class="proof-item">
+                <span class="proof-number">50 Tage</span>
+                <span class="proof-label">Bis zum fertigen<br>automatisierten Business</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <h2 class="section-title">Echte Menschen. Echte Results.</h2>
+        <p class="section-subtitle">
+            Das ist kein theoretisches Gelaber. Das sind die Ergebnisse von Menschen, 
+            die das System umgesetzt haben.
+        </p>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in-up">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">V</div>
+                    <div class="testimonial-info">
+                        <h4>Vivianne</h4>
+                        <p>Content Creator</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Noch bevor ich offiziell gestartet bin, hat mir das glasklare Branding und die 
+                    messerscharfe Positionierung aus KCC meinen ersten Sale gebracht. Ich konnte es kaum glauben, 
+                    als die Benachrichtigung auf meinem Handy aufpoppte."
+                </p>
+                <div class="testimonial-result">
+                    <div class="result-amount">3.000€</div>
+                    <div class="result-label">Erster Verkauf – VOR offiziellem Launch</div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in-up">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">K</div>
+                    <div class="testimonial-info">
+                        <h4>@kidgmbh</h4>
+                        <p>KCC Founder</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Ich hab mein komplettes Business mit organischem Content aufgebaut. Von Tür-zu-Tür für 2.000€ 
+                    im Monat zu einem hohen sechsstelligen Business – in unter 2 Jahren. Das System, das ich dabei 
+                    entwickelt habe, ist jetzt in KCC."
+                </p>
+                <div class="testimonial-result">
+                    <div class="result-amount">6-stellig</div>
+                    <div class="result-label">Jahresumsatz – 100% organisch</div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in-up">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">📊</div>
+                    <div class="testimonial-info">
+                        <h4>Das System</h4>
+                        <p>Bewährte Methode</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "KCC als Done-with-You-Service erzielt sogar bessere Ergebnisse als die private 1:1 Zusammenarbeit. 
+                    Es ist vorhersehbarer, konsistenter und über alle Branchen und Situationen hinweg wiederholbar."
+                </p>
+                <div class="testimonial-result">
+                    <div class="result-amount">50 Tage</div>
+                    <div class="result-label">Von 0 zu komplettem automatisiertem System</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disqualifier Section -->
+    <section class="section">
+        <div class="disqualifier-section fade-in-up">
+            <h2 class="section-title">⚠️ Das ist NICHT für dich, wenn...</h2>
+            <p class="disqualifier-intro">
+                Um deine und meine Zeit zu sparen: Wenn einer dieser 5 Punkte auf dich zutrifft, 
+                ist KCC nicht das Richtige für dich. Besser jetzt rausfinden als später.
+            </p>
+
+            <div class="disqualifier-grid">
+                <div class="disqualifier-item">
+                    <h3><span>❌</span> Grund #1: Du willst nur Vanity-Metriken</h3>
+                    <p>
+                        KCC ist einzig und allein dafür gemacht, dein Content- und Business-System in <strong>vorhersehbaren Umsatz</strong> zu verwandeln. 
+                        Wenn du einfach nur Follower haben willst, Influencer werden möchtest oder gar kein echtes Online-Business hast, 
+                        dann ist KCC schlicht nicht für dich gemacht.
+                    </p>
+                </div>
+
+                <div class="disqualifier-item">
+                    <h3><span>❌</span> Grund #2: Du suchst schnelle Viral-Tricks</h3>
+                    <p>
+                        Wenn du hier bist, um irgendwelche kurzfristigen Viral-Hacks abzugreifen, verschwendest du deine Zeit. 
+                        KCC konzentriert sich ausschließlich darauf, <strong>wertbasierten Content</strong> zu erstellen, der die Probleme deiner idealen 
+                        Zielgruppe löst, Vertrauen aufbaut und dir Geld einbringt. Wir haben null Interesse an Trends, Hacks oder 
+                        irgendeinem gimmickhaften Bullshit.
+                    </p>
+                </div>
+
+                <div class="disqualifier-item">
+                    <h3><span>❌</span> Grund #3: Du willst keine Arbeit reinstecken</h3>
+                    <p>
+                        KCC wird dir zwar Zeit sparen und den gesamten Content-Prozess extrem vereinfachen, aber du musst trotzdem 
+                        <strong>mindestens eine Stunde pro Tag</strong> investieren. Das absolute Minimum, um auf Social Media Ergebnisse zu sehen, 
+                        sind ca. eine Stunde täglich oder sieben Stunden pro Woche. Wenn dir das schon zu viel ist, dann ist KCC nicht für dich.
+                    </p>
+                </div>
+
+                <div class="disqualifier-item">
+                    <h3><span>❌</span> Grund #4: Du willst keine Personal Brand aufbauen</h3>
+                    <p>
+                        Ich bin nicht hier, um dich davon zu überzeugen, dass Content funktioniert – das weißt du längst. 
+                        Du siehst jeden Tag, wie deine Wettbewerber es in deiner Nische vormachen. Aber wenn du nicht wirklich 
+                        <strong>voll reingehst</strong>, um dein Business über deine Personal Brand großzumachen, dann ist KCC nichts für dich – 
+                        sondern für deine Konkurrenten, die genau das tun.
+                    </p>
+                </div>
+
+                <div class="disqualifier-item">
+                    <h3><span>❌</span> Grund #5: Du willst dass andere die Arbeit machen</h3>
+                    <p>
+                        Selbst erfolgreiche Unternehmer, mit denen ich zusammengearbeitet habe, haben ihre Skripte selbst geschrieben. 
+                        Niemand kann dir von null an ein Skript schreiben und dabei effektiv wertbasierten Content erstellen, der deine 
+                        idealen Kunden anzieht, wenn diese Person nicht <strong>dein Wissen oder deine Expertise</strong> hat. Wenn du nur Content posten 
+                        willst, um irgendwas gepostet zu haben, dann ist KCC definitiv nichts für dich.
+                    </p>
+                </div>
+            </div>
+
+            <div class="still-here">
+                <h3>✅ Noch hier? Perfekt!</h3>
+                <p>Dann ist KCC genau für dich gemacht. Lass uns dir zeigen, was dich erwartet...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section">
+        <h2 class="section-title">Dein 50-Tage Fahrplan</h2>
+        <p class="section-subtitle">
+            10 Meilensteine in 10 Wochen. Glasklar strukturiert. Mo-Fr mit vollem Support. 
+            Samstag & Sonntag hast du frei – zum Nacharbeiten oder Chillen.
+        </p>
+
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item" data-index="1">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 1 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Branding fertig</div>
+                    <div class="timeline-description">
+                        Markenname, Logo, Farben, Schriften, Tonalität – dein komplettes Branding steht. 
+                        Es wirkt, als wärst du schon seit Jahren am Markt. Professionell, durchdacht, unverwechselbar.
+                    </div>
+                </div>
+                <div class="timeline-marker">1</div>
+            </div>
+
+            <div class="timeline-item" data-index="2">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 2 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Instagram-Account ready</div>
+                    <div class="timeline-description">
+                        Maximal professionell eingerichtet und perfekt auf dein Branding ausgerichtet. 
+                        Jeder Besucher sieht sofort: Hier ist ein Professional am Werk. Sofortiges Vertrauen.
+                    </div>
+                </div>
+                <div class="timeline-marker">2</div>
+            </div>
+
+            <div class="timeline-item" data-index="3">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 3 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Eigenes Produkt entwickelt</div>
+                    <div class="timeline-description">
+                        Bereit zum Verkauf, löst ein spezifisches Problem deiner Zielgruppe. 
+                        Glasklar positioniert, sodass die richtige Zielgruppe sofort zuschlägt.
+                    </div>
+                </div>
+                <div class="timeline-marker">3</div>
+            </div>
+
+            <div class="timeline-item" data-index="4">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 4 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Freebie erstellt</div>
+                    <div class="timeline-description">
+                        Dein kostenloser Leadmagnet, der perfekt zu deinem Produkt hinführt und 
+                        Wunschkunden automatisch in dein System zieht. Der erste Touchpoint, der überzeugt.
+                    </div>
+                </div>
+                <div class="timeline-marker">4</div>
+            </div>
+
+            <div class="timeline-item" data-index="5">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 5 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Conversion-starke Landingpages</div>
+                    <div class="timeline-description">
+                        Eine für dein Freebie, eine für dein Paid-Produkt – beide im Profi-Design. 
+                        Besucher werden zu Leads und Leads werden zu Käufern. Optimiert für Conversions.
+                    </div>
+                </div>
+                <div class="timeline-marker">5</div>
+            </div>
+
+            <div class="timeline-item" data-index="6">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 6 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Automatisierung mit ManyChat</div>
+                    <div class="timeline-description">
+                        Kommentar-Trigger, Auto-DMs, DSGVO-konformes Opt-in – alles läuft automatisch. 
+                        Interessenten werden vorqualifiziert und geführt, während du schläfst.
+                    </div>
+                </div>
+                <div class="timeline-marker">6</div>
+            </div>
+
+            <div class="timeline-item" data-index="7">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 7 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Digistore24-Setup</div>
+                    <div class="timeline-description">
+                        Zahlungsabwicklung, Checkout-Optimierung und Testläufe fertig. 
+                        Geldflüsse laufen sauber, sicher und optimiert. Umsätze können fließen.
+                    </div>
+                </div>
+                <div class="timeline-marker">7</div>
+            </div>
+
+            <div class="timeline-item" data-index="8">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 8 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Content-Strategie</div>
+                    <div class="timeline-description">
+                        Themen, Formate, Posting-Plan – alles steht glasklar. Du weißt exakt, 
+                        welcher Content Reichweite, Vertrauen und Umsatz bringt. Kein Rätselraten mehr.
+                    </div>
+                </div>
+                <div class="timeline-marker">8</div>
+            </div>
+
+            <div class="timeline-item" data-index="9">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 9 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Effiziente Content-Produktion</div>
+                    <div class="timeline-description">
+                        Video-Setup, Skriptstruktur, Batch-Produktion – du erstellst Content wie am Fließband. 
+                        In wenigen Stunden Content für Wochen vorproduzieren. Effizienz auf höchstem Niveau.
+                    </div>
+                </div>
+                <div class="timeline-marker">9</div>
+            </div>
+
+            <div class="timeline-item" data-index="10">
+                <div class="timeline-content">
+                    <div class="timeline-week">Woche 10 (Mo–Fr)</div>
+                    <div class="timeline-title">→ Beitragsbeschreibungen & Hashtags</div>
+                    <div class="timeline-description">
+                        Optimiert für Reichweite, Engagement und Verkäufe. Jede Veröffentlichung 
+                        holt maximale Sichtbarkeit raus. Dein Content arbeitet für dich.
+                    </div>
+                </div>
+                <div class="timeline-marker">10</div>
+            </div>
+        </div>
+
+        <div class="timeline-result fade-in-up">
+            <h3>Endergebnis nach 50 Tagen:</h3>
+            <p>
+                Ein <strong>fertiges, automatisiertes Online-Business</strong>, das 24/7 Kunden gewinnt – 
+                und du musst nur noch mit Content füttern, um es immer weiter wachsen zu lassen. 
+                Alles steht. Alles läuft.
+            </p>
+        </div>
+    </section>
+
+    <!-- Value Stack Section -->
+    <section class="section">
+        <div class="value-stack fade-in-up">
+            <h2 class="section-title">Was du wirklich bekommst</h2>
+            <p class="section-subtitle">
+                Lass uns mal rechnen, was das alles einzeln kosten würde...
+            </p>
+
+            <div class="value-items">
+                <div class="value-item">
+                    <div class="value-item-info">
+                        <div class="value-item-title">Komplettes Branding-Paket</div>
+                        <div class="value-item-desc">Logo, Farben, Fonts, Tonalität – alles professionell</div>
+                    </div>
+                    <div class="value-item-price">2.500€</div>
+                </div>
+
+                <div class="value-item">
+                    <div class="value-item-info">
+                        <div class="value-item-title">Social Media Setup & Strategie</div>
+                        <div class="value-item-desc">Professioneller Account + Content-Strategie</div>
+                    </div>
+                    <div class="value-item-price">1.800€</div>
+                </div>
+
+                <div class="value-item">
+                    <div class="value-item-info">
+                        <div class="value-item-title">Digitales Produkt Entwicklung</div>
+                        <div class="value-item-desc">Positionierung, Struktur, Verkaufsbereit</div>
+                    </div>
+                    <div class="value-item-price">3.500€</div>
+                </div>
+
+                <div class="value-item">
+                    <div class="value-item-info">
+                        <div class="value-item-title">2x Conversion-Landingpages</div>
+                        <div class="value-item-desc">Profi-Design, optimiert für Sales</div>
+                    </div>
+                    <div class="value-item-price">4.000€</div>
+                </div>
+
+                <div class="value-item">
+                    <div class="value-item-info">
+                        <div class="value-item-title">Marketing-Automatisierung</div>
+                        <div class="value-item-desc">ManyChat Setup, Auto-DMs, kompletter Funnel</div>
+                    </div>
+                    <div class="value-item-price">2.000€</div>
+                </div>
+
+                <div class="value-item">
+                    <div class="value-item-info">
+                        <div class="value-item-title">50 Tage 1:1 Coaching & Support</div>
+                        <div class="value-item-desc">Direkter Zugang zu mir & meinem Team</div>
+                    </div>
+                    <div class="value-item-price">8.000€</div>
+                </div>
+
+                <div class="value-item">
+                    <div class="value-item-info">
+                        <div class="value-item-title">Content-Produktion Training</div>
+                        <div class="value-item-desc">Batch-Produktion, Skript-Strukturen, Setup</div>
+                    </div>
+                    <div class="value-item-price">1.500€</div>
+                </div>
+            </div>
+
+            <div class="value-total">
+                <div class="value-total-label">Gesamtwert bei Einzelbuchung:</div>
+                <div class="value-total-amount">23.300€</div>
+                <div class="value-total-label" style="margin-top: 30px;">Deine Investition heute:</div>
+                <div class="value-actual-price">2.300€</div>
+                <div class="value-savings">Du sparst 21.000€</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="section">
+        <div class="guarantee-section fade-in-up">
+            <div class="guarantee-badge">✓</div>
+            <h2>100% Geld-zurück-Garantie</h2>
+            <p>
+                Ich bin so überzeugt von diesem System, dass ich es dir <strong>schwarz auf weiß</strong> garantiere. 
+                Solange du konsequent postest, das Training vollständig durchläufst und aktiv Feedback einholst – 
+                das du direkt von mir bekommst – wirst du Ergebnisse sehen.
+            </p>
+            <p style="margin-top: 25px; font-size: 20px;">
+                <strong>Und falls du aus irgendeinem Grund trotzdem keine Resultate erzielst, bekommst du jeden 
+                einzelnen Euro zurück. Ohne Diskussion. Ohne Fragen.</strong>
+            </p>
+            <div class="guarantee-proof">
+                <p>
+                    Diese Garantie gibt es seit dem ersten Tag von KCC – und nicht ein einziger Teilnehmer 
+                    hat sie jemals gebraucht. <strong>Kein einziges Mal.</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section">
+        <h2 class="section-title">Häufig gestellte Fragen</h2>
+        <p class="section-subtitle">
+            Hier sind die Antworten auf die wichtigsten Fragen. Falls deine Frage nicht dabei ist, 
+            buch dir einfach ein Gespräch – dort klären wir alles.
+        </p>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Ich habe noch gar keine Reichweite. Funktioniert KCC trotzdem?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>
+                    Absolut. KCC ist sogar besonders gut für Starter geeignet, weil du von Anfang an das richtige 
+                    System aufbaust – statt später alles umkrempeln zu müssen. Vivianne zum Beispiel hatte bei Start 
+                    praktisch keine Reichweite und hat trotzdem ihren ersten 3.000€ Sale gemacht, noch bevor sie 
+                    offiziell live ging. Das System funktioniert unabhängig von deiner aktuellen Reichweite.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Wie viel Zeit muss ich pro Woche investieren?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>
+                    Mindestens 7 Stunden pro Woche – das ist das absolute Minimum für Social Media Ergebnisse. 
+                    Das entspricht etwa einer Stunde pro Tag. KCC wird dir helfen, diese Zeit maximal effizient zu nutzen, 
+                    aber die Zeit musst du investieren. Wer dir etwas anderes verspricht, lügt.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Muss ich vor der Kamera stehen?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>
+                    Für maximale Ergebnisse: Ja. Personal Brands funktionieren am besten, wenn Menschen dich sehen. 
+                    Aber wir zeigen dir in KCC genau, wie du dabei natürlich und authentisch wirkst – selbst wenn du 
+                    bisher kamera-scheu warst. Die meisten Teilnehmer haben anfangs Bedenken, sind aber nach wenigen 
+                    Wochen total comfortable vor der Kamera.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Funktioniert das in jeder Nische?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>
+                    Das System ist über alle Branchen und Situationen hinweg wiederholbar. Ob du Coach, Berater, 
+                    Dienstleister, E-Commerce oder Info-Produkte anbietest – die Prinzipien bleiben gleich. 
+                    Wir passen die Strategie natürlich auf deine spezifische Situation an, aber die Core-Mechaniken 
+                    funktionieren überall.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Was ist, wenn ich noch kein Produkt habe?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>
+                    Perfekt – das ist einer der Hauptbestandteile von KCC. In Woche 3 entwickeln wir gemeinsam dein 
+                    erstes digitales Produkt. Glasklar positioniert, bereit zum Verkauf. Du musst also nichts mitbringen 
+                    außer deinem Wissen oder deiner Expertise. Und selbst wenn du denkst "Ich habe keine Expertise" – 
+                    wir entwickeln sie gemeinsam in KCC.
+                </p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Wie unterscheidet sich KCC von anderen Programmen?</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>
+                    KCC ist kein Kurs. Es ist ein Done-WITH-You Service. Das heißt: Du bekommst nicht nur Informationen 
+                    und Videos, sondern wir BAUEN gemeinsam dein komplettes System. Branding, Produkt, Landingpages, 
+                    Automatisierung – alles wird fertig aufgesetzt. In 50 Tagen hast du ein funktionierendes Business, 
+                    nicht nur theoretisches Wissen.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scarcity Section -->
+    <section class="section">
+        <div class="scarcity-section fade-in-up">
+            <div class="scarcity-content">
+                <h3>⚠️ Limitierte Plätze – Wirklich!</h3>
+                <p>
+                    Aktuell ist die Teilnehmerzahl fest limitiert, um eine extrem enge, hochwertige Community 
+                    zu gewährleisten, in der jeder die volle Aufmerksamkeit bekommt. Zum Zeitpunkt dieser Aufnahme 
+                    sind bereits die meisten Plätze vergeben.
+                </p>
+                <p style="margin-top: 20px;">
+                    Ich weiß nicht, ob ich jemals zusätzliche Spots freigeben werde. Wahrscheinlicher ist, 
+                    dass ich den Preis erhöhe, um die Qualität zu halten.
+                </p>
+                <div class="spots-remaining">
+                    Nur noch <span class="number">wenige</span> Plätze verfügbar
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="section">
+        <div class="final-cta fade-in-up" id="cta">
+            <div class="final-cta-content">
+                <h2>Du hast jetzt 2 Optionen...</h2>
+                <p>
+                    <strong>Option 1:</strong> Du machst weiter wie bisher. Ballerst Geld in Ads, machst Kaltakquise, 
+                    oder versuchst irgendwie Content zu erstellen ohne echte Ergebnisse. Das kostet dich Zeit, 
+                    Geld und Energie – und führt nirgendwo hin.
+                </p>
+                <p style="margin-top: 15px;">
+                    <strong>Option 2:</strong> Du setzt endlich ein planbares und erprobtes System um, das deinen Content 
+                    direkt in konstanten Umsatz verwandelt. In 50 Tagen hast du ein fertiges, automatisiertes Business.
+                </p>
+                <a href="#" class="cta-button" onclick="handleCTAClick(); return false;">
+                    JETZT STRATEGIESESSION BUCHEN
+                </a>
+                <p style="margin-top: 30px; font-size: 18px; color: rgba(0,0,0,0.8);">
+                    In diesem Gespräch legen wir gemeinsam Schritt für Schritt fest, 
+                    wie KCC dein Business komplett transformieren wird.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p style="font-size: 18px; margin-bottom: 15px;">© 2025 KCC | <a href="https://instagram.com/kidgmbh" target="_blank">@kidgmbh</a></p>
+        <div class="footer-links">
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+            <a href="#">AGB</a>
+            <a href="#">Widerruf</a>
+        </div>
+    </footer>
+
+    <!-- Exit Intent Popup -->
+    <div class="exit-popup" id="exitPopup">
+        <div class="exit-popup-content">
+            <span class="exit-popup-close" onclick="closeExitPopup()">×</span>
+            <h3>Warte kurz! ⚠️</h3>
+            <p>
+                Du bist kurz davor, eine Chance zu verpassen, die dein Business komplett verändern könnte. 
+                Stell dir vor, in 50 Tagen ein automatisiertes System zu haben, das 24/7 Kunden gewinnt.
+            </p>
+            <p>
+                Die Plätze sind wirklich limitiert. Wenn du jetzt gehst, ist dein Platz morgen vielleicht weg.
+            </p>
+            <a href="#" class="cta-button" onclick="handleCTAClick(); closeExitPopup(); return false;">
+                JETZT STRATEGIESESSION SICHERN
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Floating CTA
+        window.addEventListener('scroll', () => {
+            const floatingCta = document.getElementById('floatingCta');
+            const mainCta = document.getElementById('mainCTA');
+            const mainCtaPosition = mainCta.getBoundingClientRect().top;
+            
+            if (mainCtaPosition < -200) {
+                floatingCta.classList.add('visible');
+            } else {
+                floatingCta.classList.remove('visible');
+            }
+        });
+
+        function scrollToCTA() {
+            document.getElementById('cta').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Timeline Animation
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            timelineObserver.observe(item);
+        });
+
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current FAQ
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Exit Intent Popup
+        let exitPopupShown = false;
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY < 0 && !exitPopupShown) {
+                document.getElementById('exitPopup').classList.add('active');
+                exitPopupShown = true;
+            }
+        });
+
+        function closeExitPopup() {
+            document.getElementById('exitPopup').classList.remove('active');
+        }
+
+        // Close popup when clicking outside
+        document.getElementById('exitPopup').addEventListener('click', (e) => {
+            if (e.target.id === 'exitPopup') {
+                closeExitPopup();
+            }
+        });
+
+        // CTA Click Handler
+        function handleCTAClick() {
+            // Redirect to Typeform
+            window.location.href = 'https://creator-code.typeform.com/to/j39FdUZZ';
+        }
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add fade-in animation to sections as they come into view
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            sectionObserver.observe(section);
+        });
+    </script>
+
+</body>
+</html>
